@@ -229,20 +229,8 @@ class Shippo extends AbstractAdapter
 	{
 		$this->logger->debug(__FILE__, __LINE__, 'getRates');
 
-		$cacheKey = $this->getCacheKey($params);
-		$response = $this->getCacheValue($cacheKey);
-		if (empty($response)) {
-			$params['function'] = __FUNCTION__;
-			$response = $this->sendRequest('shipments', 'POST', $params);
-	
-			if (!empty($response['shipment']['id']) && !empty($response['shipment']['rates'])) {
-				$this->logger->debug(__FILE__, __LINE__, 'Cache shipment for the future');
-		
-				$this->setCacheValue($cacheKey, $response);
-			}
-		} else {
-			$this->logger->debug(__FILE__, __LINE__, 'Found previously returned rates, so return them');
-		}
+		$params['function'] = __FUNCTION__;
+		$response = $this->sendRequest('shipments', 'POST', $params);
 
 		$this->logger->debug(__FILE__, __LINE__, 'Response: ' . print_r($response, true));
 
@@ -305,21 +293,21 @@ class Shippo extends AbstractAdapter
 		if (!empty($inParams['origin'])) {
 			$this->logger->debug(__FILE__, __LINE__, 'From Address: ' . print_r($inParams['origin'], true));
 
-			$params['address_from'] = $this->getCachedAddress($inParams['origin']);
+			$params['address_from'] = $this->prepareAddress($inParams['origin']);
 		}
 
 		if (!empty($inParams['destination'])) {
 			$this->logger->debug(__FILE__, __LINE__, 'To Address: ' . print_r($inParams['destination'], true));
 
-			$params['address_to'] = $this->getCachedAddress($inParams['destination']);
+			$params['address_to'] = $this->prepareAddress($inParams['destination']);
 		}
 
-		$params['parcels'] = $this->getCachedParcelInfo($inParams);
+		$params['parcels'] = $this->prepareParcelInfo($inParams);
 
 		if (isset($inParams['origin']['country']) 
 			&& isset($inParams['destination']['country'])
 			&& $inParams['origin']['country'] != $inParams['destination']['country']) {
-			$params['customs_declaration'] = $this->getCachedCustomsInfo($inParams);
+			$params['customs_declaration'] = $this->prepareCustomsInfo($inParams);
 		}
 
 		return $params;
@@ -336,21 +324,6 @@ class Shippo extends AbstractAdapter
 		}
 
 		return $params;
-	}
-
-	protected function getCachedParcelInfo(array $inParams)
-	{
-		$parcel = $this->prepareParcelInfo($inParams);
-
-		$cacheKey = $this->getCacheKey($parcel);
-		$parcelId = $this->getCacheValue($cacheKey);
-		if (!empty($parcelId)) {
-			$this->logger->debug(__FILE__, __LINE__, 'Found previous cached parcel ID: ' . $parcelId . ', so re-use it');
-			
-			return $parcelId;
-		}
-
-		return $parcel;
 	}
 
 	protected function prepareParcelInfo(array $inParams)
@@ -401,21 +374,6 @@ class Shippo extends AbstractAdapter
 		$parcel['mass_unit'] = $weightUnit;
 
 		return array($parcel);
-	}
-
-	protected function getCachedCustomsInfo(array $inParams)
-	{
-		$customsInfo = $this->prepareCustomsInfo($inParams);
-
-		$cacheKey = $this->getCacheKey($customsInfo);
-		$customsInfoId = $this->getCacheValue($cacheKey);
-		if (!empty($customsInfoId)) {
-			$this->logger->debug(__FILE__, __LINE__, 'Found previous cached customs info ID: ' . $customsInfoId . ', so re-use it');
-			
-			return $customsInfoId;
-		}
-
-		return $customsInfo;
 	}
 
 	protected function prepareCustomsInfo(array $inParams)
@@ -524,21 +482,6 @@ class Shippo extends AbstractAdapter
 		return $customsItem;
 	}
 
-	protected function getCachedAddress($options)
-	{
-		$addr = $this->prepareAddress($options);
-
-		$cacheKey = $this->getCacheKey($addr);
-		$addrId = $this->getCacheValue($cacheKey);
-		if (!empty($addrId)) {
-			$this->logger->debug(__FILE__, __LINE__, 'Found previous cached address ID: ' . $addrId . ', so re-use it');
-
-			$addr = $addrId;
-		}
-
-		return $addr;
-	}
-	
 	protected function prepareAddress($options)
 	{
 		$addr = array('validate' => $this->validateAddress);
@@ -775,12 +718,7 @@ class Shippo extends AbstractAdapter
 	{
 		$this->logger->debug(__FILE__, __LINE__, 'getRatesResponse');
 
-		$newResponse = $this->getShipmentResponse($response, $params);
-		if (!empty($newResponse['shipment']['id'])) {
-			$this->setShipmentCacheValues($response, $params);
-		}
-
-		return $newResponse;
+		return $this->getShipmentResponse($response, $params);
 	}
 
 	protected function getResponse($response, array $params)
@@ -808,72 +746,6 @@ class Shippo extends AbstractAdapter
 		}
 
 		return $newResponse;
-	}
-
-	protected function setShipmentCacheValues($response, array $params)
-	{
-		$this->logger->debug(__FILE__, __LINE__, 'setShipmentCacheValues');
-
-		if (isset($response['address_from']) && $this->isResponseObjectValid($response['address_from'])) {
-			$addrId = $response['address_from']['object_id'];
-			$this->logger->debug(__FILE__, __LINE__, 'Cache from address ID: ' . $addrId);
-
-			$origin = array();
-			if (!empty($params['origin'])) {
-				$origin = $params['origin'];
-			}
-			if (empty($origin) && !empty($this->origin)) {
-				$origin = $this->origin;
-			}
-	
-			if (!empty($origin)) {
-				$addr = $this->prepareAddress($origin);
-				$cacheKey = $this->getCacheKey($addr);
-				$this->setCacheValue($cacheKey, $addrId);	
-			}
-		}
-
-		if (isset($response['address_to']) && $this->isResponseObjectValid($response['address_to'])) {
-			$addrId = $response['address_to']['object_id'];
-			$this->logger->debug(__FILE__, __LINE__, 'Cache to address ID: ' . $addrId);
-			
-			if (!empty($params['destination'])) {
-				$addr = $this->prepareAddress($params['destination']);
-				$cacheKey = $this->getCacheKey($addr);
-				$this->setCacheValue($cacheKey, $addrId);	
-			}
-		}
-
-		if (isset($response['parcels'][0]) && $this->isResponseObjectValid($response['parcels'][0])) {
-			$parcelId = $response['parcels'][0]['object_id'];
-			$this->logger->debug(__FILE__, __LINE__, 'Cache parcel ID: ' . $parcelId);
-
-			$parcel = $this->prepareParcelInfo($params);
-			$cacheKey = $this->getCacheKey($parcel);
-
-			$this->setCacheValue($cacheKey, $parcelId);
-		}
-
-		if (isset($response['customs_declaration']) && $this->isResponseObjectValid($response['customs_declaration'])) {
-			$customsInfoId = $response['customs_declaration']['object_id'];
-			$this->logger->debug(__FILE__, __LINE__, 'Cache customs info ID: ' . $customsInfoId);
-
-			$customsInfo = $this->prepareCustomsInfo($params);
-			$cacheKey = $this->getCacheKey($customsInfo);
-
-			$this->setCacheValue($cacheKey, $customsInfoId);
-		}
-	}
-
-	protected function isResponseObjectValid($object)
-	{
-		$isValid = false;
-
-		if (!empty($object['object_id']) && !empty($object['object_state']) && $object['object_state'] == "VALID") {
-			$isValid = true;
-		}
-
-		return $isValid;
 	}
 
 	protected function getShipmentId($response, array $params)

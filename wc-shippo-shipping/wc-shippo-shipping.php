@@ -4,7 +4,7 @@
  * Plugin URI: https://wordpress.org/plugins/wc-shippo-shipping/
  * Description: Adds Shippo shippping methods to Woocommerce.
  * Version: 1.5.18
- * Tested up to: 6.9.1
+ * Tested up to: 6.9.2
  * Requires PHP: 7.3
  * Author: OneTeamSoftware
  * Author URI: http://oneteamsoftware.com/
@@ -33,6 +33,6 @@ require_once(__DIR__ . '/includes/autoloader.php');
 			__('Do you have any questions or requests?', 'wc-shippo-shipping'),
 			'https://wordpress.org/plugins/wc-shippo-shipping/', 
 			__('Do you like our plugin and can recommend to others?', 'wc-shippo-shipping')),
-		'1.5.17'
+		'1.5.18'
 	)
 )->register();
