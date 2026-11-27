@@ -25,12 +25,12 @@ class DimensionsArrayBuilder
 	/**
 	 * @var CollectionInterface
 	 */
-	private $dimensionUnits;
+	private CollectionInterface $dimensionUnits;
 
 	/**
 	 * @var DimensionConverter
 	 */
-	private $dimensionConverter;
+	private DimensionConverter $dimensionConverter;
 
 	/**
 	 * constructor

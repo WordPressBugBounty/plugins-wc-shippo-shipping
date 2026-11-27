@@ -24,27 +24,27 @@ class Parcel
 	/**
 	 * @var DictionaryInterface
 	 */
-	private $dictionary;
+	private DictionaryInterface $dictionary;
 
 	/**
 	 * @var array<Item>
 	 */
-	private $items;
+	private ?array $items = null;
 
 	/**
 	 * @var string
 	 */
-	private $freightClass;
+	private ?string $freightClass = null;
 
 	/**
 	 * @var Dimensions
 	 */
-	private $dimensions;
+	private ?Dimensions $dimensions = null;
 
 	/**
 	 * @var Weight
 	 */
-	private $weight;
+	private ?Weight $weight = null;
 
 	/**
 	 * constructor
@@ -108,10 +108,11 @@ class Parcel
 			return $this->dimensions;
 		}
 
-		$this->dimensions = $this->dictionary->get('dimensions');
-		if (false === ($this->dimensions instanceof Dimensions)) {
-			$this->dimensions = new Dimensions(new Dictionary([]));
+		$dimensions = $this->dictionary->get('dimensions');
+		if (false === ($dimensions instanceof Dimensions)) {
+			$dimensions = new Dimensions(new Dictionary([]));
 		}
+		$this->dimensions = $dimensions;
 
 		return $this->dimensions;
 	}
@@ -127,10 +128,11 @@ class Parcel
 			return $this->weight;
 		}
 
-		$this->weight = $this->dictionary->get('weight');
-		if (false === ($this->weight instanceof Weight)) {
-			$this->weight = new Weight(new Dictionary([]));
+		$weight = $this->dictionary->get('weight');
+		if (false === ($weight instanceof Weight)) {
+			$weight = new Weight(new Dictionary([]));
 		}
+		$this->weight = $weight;
 
 		return $this->weight;
 	}

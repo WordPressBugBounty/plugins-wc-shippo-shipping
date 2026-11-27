@@ -23,7 +23,7 @@ class Address
 	/**
 	 * @var DictionaryInterface
 	 */
-	private $dictionary;
+	private DictionaryInterface $dictionary;
 
 	/**
 	 * constructor

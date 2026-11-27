@@ -21,7 +21,7 @@ abstract class AbstractForm implements FormInterface
 	/**
 	 * @var string
 	 */
-	protected $textDomain;
+	protected string $textDomain;
 
 	/**
 	 * constructor

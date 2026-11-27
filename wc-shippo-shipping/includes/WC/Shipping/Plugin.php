@@ -60,6 +60,7 @@ use OneTeamSoftware\WP\Admin\OneTeamSoftware;
 use OneTeamSoftware\WP\AssetFallback\AssetFallbackHooks;
 use OneTeamSoftware\WP\Cache\Storage\Transient;
 use OneTeamSoftware\WP\FormSectionValidator\FormSectionValidatorAjax;
+use WC_Order;
 use WC_Shipping_Zone;
 use WC_Shipping_Zones;
 use WP_CLI;
@@ -600,6 +601,7 @@ class Plugin
 		add_filter(HookNames::forMethod($this->id, HookNames::INIT_FORM_FIELDS), [$this, 'setFormFieldDefaults'], 1, 1);
 		add_filter(HookNames::forMethod($this->id, HookNames::INIT_INSTANCE_FORM_FIELDS), [$this, 'setFormFieldDefaults'], 1, 1);
 		add_action('woocommerce_after_checkout_validation', [$this, 'onCheckoutValidation'], PHP_INT_MAX, 2);
+		add_action('woocommerce_checkout_validate_order_before_payment', [$this, 'onStoreApiCheckoutValidation'], PHP_INT_MAX, 2);
 		add_filter('woocommerce_billing_fields', [$this, 'setRequiredFields'], 10, 1);
 		add_filter('woocommerce_shipping_fields', [$this, 'setRequiredFields'], 10, 1);
 
@@ -679,6 +681,23 @@ class Plugin
 				);
 			}
 		}
+	}
+
+	/**
+	 * validates the order placed by block checkout, whose Store API never fires woocommerce_after_checkout_validation
+	 *
+	 * @param WC_Order $order
+	 * @param WP_Error $checkoutErrors
+	 * @return void
+	 */
+	public function onStoreApiCheckoutValidation(WC_Order $order, WP_Error $checkoutErrors): void
+	{
+		// paying an existing order fires the same hook; the session errors belong to the order block checkout is placing
+		if ((int) WC()->session->get('store_api_draft_order', 0) !== $order->get_id()) {
+			return;
+		}
+
+		$this->onCheckoutValidation([], $checkoutErrors);
 	}
 
 	/**

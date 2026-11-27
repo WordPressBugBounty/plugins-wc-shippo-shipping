@@ -19,9 +19,9 @@ namespace OneTeamSoftware\ClassNameFinder;
 class ClassNameFinder
 {
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	private $baseClassPaths;
+	private array $baseClassPaths = [];
 
 	/**
 	 * constructor

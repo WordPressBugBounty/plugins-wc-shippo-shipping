@@ -23,7 +23,7 @@ class WeightFactory
 	/**
 	 * @var WeightArrayBuilder
 	 */
-	private $weightArrayBuilder;
+	private WeightArrayBuilder $weightArrayBuilder;
 
 	/**
 	 * constructor
@@ -39,7 +39,7 @@ class WeightFactory
 	 * returns weight object
 	 *
 	 * @param DictionaryInterface $dictionary
-	 * @return Item
+	 * @return Weight
 	 */
 	public function create(DictionaryInterface $dictionary): Weight
 	{

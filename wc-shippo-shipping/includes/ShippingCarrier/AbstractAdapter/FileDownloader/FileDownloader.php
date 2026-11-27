@@ -28,12 +28,12 @@ class FileDownloader implements FileDownloaderInterface
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var ClientInterface
 	 */
-	protected $client;
+	protected ClientInterface $client;
 
 	/**
 	 * constructor

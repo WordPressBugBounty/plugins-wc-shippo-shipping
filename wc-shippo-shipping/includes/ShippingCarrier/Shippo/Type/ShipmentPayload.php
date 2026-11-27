@@ -29,6 +29,11 @@ class ShipmentPayload
 	private const MAX_DESCRIPTION_LENGTH = 45;
 
 	/**
+	 * @var string
+	 */
+	private const RETURN_ADDRESS_KEY = 'return_address';
+
+	/**
 	 * @var Payload
 	 */
 	protected Payload $payload;
@@ -243,6 +248,27 @@ class ShipmentPayload
 	public function getAddressTo(): array
 	{
 		return $this->addressBuilder->build($this->payload->getDestination());
+	}
+
+	/**
+	 * returns return address, or an empty array when none is set or it is a return label
+	 *
+	 * @return array
+	 */
+	public function getAddressReturn(): array
+	{
+		// Shippo rejects address_return on return labels
+		if ($this->payload->isReturn()) {
+			return [];
+		}
+
+		// Payload::getReturnAddress() falls back to the origin, so read the key directly
+		$returnAddress = $this->payload->getAddress(self::RETURN_ADDRESS_KEY);
+		if (empty($returnAddress->getAddressLine1())) {
+			return [];
+		}
+
+		return $this->addressBuilder->build($returnAddress);
 	}
 
 	/**

@@ -21,9 +21,9 @@ use DmitryRechkin\Collections\Dictionary\DictionaryInterface;
 class Weight
 {
 	/**
-	 * @var Dictionary
+	 * @var DictionaryInterface
 	 */
-	private $dictionary;
+	private DictionaryInterface $dictionary;
 
 	/**
 	 * constructor

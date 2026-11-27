@@ -21,9 +21,9 @@ use DmitryRechkin\Collections\Dictionary\DictionaryInterface;
 class Dimensions
 {
 	/**
-	 * @var Dictionary
+	 * @var DictionaryInterface
 	 */
-	private $dictionary;
+	private DictionaryInterface $dictionary;
 
 	/**
 	 * constructor

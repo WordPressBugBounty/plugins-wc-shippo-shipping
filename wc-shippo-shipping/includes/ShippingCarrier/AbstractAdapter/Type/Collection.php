@@ -19,14 +19,14 @@ namespace OneTeamSoftware\ShippingCarrier\AbstractAdapter\Type;
 class Collection implements CollectionInterface
 {
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $values;
+	protected array $values;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $lowercaseKeyMap;
+	protected array $lowercaseKeyMap;
 
 	/**
 	 * constructor

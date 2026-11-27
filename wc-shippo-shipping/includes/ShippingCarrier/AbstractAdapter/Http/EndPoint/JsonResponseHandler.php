@@ -29,7 +29,9 @@ class JsonResponseHandler extends AbstractResponseHandler
 	{
 		$this->logger->debug(__FILE__, __LINE__, 'Response: %s', (string)$contents);
 
-		$newResponse = [];
+		$newResponse = [
+			'code' => $statusCode,
+		];
 
 		$response = json_decode($contents, true) ?? [];
 		$messages = $this->messagesHandler->getMessages($response);

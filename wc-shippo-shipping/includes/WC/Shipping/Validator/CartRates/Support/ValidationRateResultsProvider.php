@@ -19,7 +19,6 @@ namespace OneTeamSoftware\WC\Shipping\Validator\CartRates\Support;
 use Exception;
 use OneTeamSoftware\WC\Shipping\Helper\CredentialFieldsHelper;
 use OneTeamSoftware\WC\Shipping\Plugin;
-use WC_Shipping_Zone;
 use WC_Shipping_Zones;
 
 /**
@@ -413,7 +412,7 @@ class ValidationRateResultsProvider
 		}
 
 		foreach (array_unique($zoneIds) as $zoneId) {
-			$zone = WC_Shipping_Zone::get_instance($zoneId);
+			$zone = WC_Shipping_Zones::get_zone($zoneId);
 			if ($zone === false) {
 				continue;
 			}
@@ -439,8 +438,7 @@ class ValidationRateResultsProvider
 			return [];
 		}
 
-		/** @var WC_Shipping_Zone|false $zone */
-		$zone = WC_Shipping_Zone::get_instance($zoneId);
+		$zone = WC_Shipping_Zones::get_zone($zoneId);
 		if ($zone === false) {
 			return [];
 		}

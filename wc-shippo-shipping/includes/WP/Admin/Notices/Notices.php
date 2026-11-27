@@ -19,6 +19,38 @@ namespace OneTeamSoftware\WP\Admin\Notices;
 class Notices
 {
 	/**
+	 * Library version. Consumers can detect a stale copy loaded by another
+	 * plugin (the shared OneTeamSoftware\WP\Admin\Notices\Notices class is
+	 * bundled independently per plugin and first-loaded wins) via
+	 * defined(Notices::class . '::VERSION') plus version_compare before
+	 * calling methods added in newer releases (e.g. enqueueAssets, added
+	 * in 1.0.17). Pair with method_exists() guards at call sites.
+	 */
+	public const VERSION = '1.1.0';
+
+	/**
+	 * Handle the dismiss script is attached to; it has no file of its own.
+	 */
+	private const DISMISS_SCRIPT_HANDLE = 'oneteamsoftware-admin-notices-dismiss';
+
+	/**
+	 * Dismisses a notice through its own AJAX action and hides it.
+	 *
+	 * Delegated, so it covers every dismissible notice on the page, including
+	 * one inserted later. The window flag keeps it bound once when several
+	 * plugins (each bundling this class) print it.
+	 */
+	private const DISMISS_SCRIPT = 'if (!window.oneTeamSoftwareNoticeDismissBound) {
+	window.oneTeamSoftwareNoticeDismissBound = true;
+	jQuery(document).on("click", ".oneteamsoftware.notice .notice-dismiss[data-dismiss-action]", function() {
+		var dismissButton = jQuery(this);
+		jQuery.post(ajaxurl, {action: dismissButton.attr("data-dismiss-action"), nonce: dismissButton.attr("data-nonce")}).done(function() {
+			dismissButton.closest(".oneteamsoftware.notice").slideUp();
+		});
+	});
+}';
+
+	/**
 	 * @var bool
 	 */
 	protected static $assetsEnqueued = false;
@@ -112,43 +144,6 @@ class Notices
 	}
 
 	/**
-	 * Enqueue notice assets (visual styling CSS + dismiss JS).
-	 *
-	 * @param string $pluginFile The main plugin file path (used for URL generation)
-	 * @param string $version Version string for cache busting
-	 * @param string $handlePrefix Optional prefix for asset handles
-	 * @return void
-	 */
-	public static function enqueueAssets(string $pluginFile, string $version = '1.0.0', string $handlePrefix = 'oneteamsoftware'): void
-	{
-		if (self::$assetsEnqueued) {
-			return;
-		}
-
-		// $pluginFile must be the consumer's main file path — __DIR__ here breaks inside phars.
-		// Consumer plugins are expected to register oneteamsoftware/php-wp-asset-fallback,
-		// which swaps .min ↔ unminified based on SCRIPT_DEBUG/WP_DEBUG.
-
-		wp_register_style(
-			$handlePrefix . '-notices',
-			plugins_url('assets/css/Notices.min.css', $pluginFile),
-			[],
-			$version
-		);
-		wp_enqueue_style($handlePrefix . '-notices');
-
-		wp_register_script(
-			$handlePrefix . '-notice-dismisser',
-			plugins_url('assets/js/NoticeDismisser.min.js', $pluginFile),
-			['jquery'],
-			$version
-		);
-		wp_enqueue_script($handlePrefix . '-notice-dismisser');
-
-		self::$assetsEnqueued = true;
-	}
-
-	/**
 	 * returns requested property
 	 *
 	 * @param string $property
@@ -184,13 +179,53 @@ class Notices
 	}
 
 	/**
+	 * Enqueue notice assets (visual styling CSS + dismiss JS).
+	 *
+	 * @param string $pluginFile   The main plugin file path (used for URL generation)
+	 * @param string $version      Version string for cache busting
+	 * @param string $handlePrefix Optional prefix for asset handles
+	 * @return void
+	 */
+	public static function enqueueAssets(string $pluginFile, string $version = '1.0.0', string $handlePrefix = 'oneteamsoftware'): void
+	{
+		if (self::$assetsEnqueued) {
+			return;
+		}
+
+		// $pluginFile must be the consumer's main file path — __DIR__ here breaks inside phars.
+		// Consumer plugins are expected to register oneteamsoftware/php-wp-asset-fallback,
+		// which swaps .min ↔ unminified based on SCRIPT_DEBUG/WP_DEBUG.
+
+		wp_register_style(
+			$handlePrefix . '-notices',
+			plugins_url('assets/css/Notices.min.css', $pluginFile),
+			[],
+			$version
+		);
+		wp_enqueue_style($handlePrefix . '-notices');
+
+		wp_register_script(
+			$handlePrefix . '-notice-dismisser',
+			plugins_url('assets/js/NoticeDismisser.min.js', $pluginFile),
+			['jquery'],
+			$version,
+			true
+		);
+		wp_enqueue_script($handlePrefix . '-notice-dismisser');
+
+		self::$assetsEnqueued = true;
+	}
+
+	/**
 	 * dismisses notice
 	 *
 	 * @return void
 	 */
 	public function dismiss(): void
 	{
-		if (wp_verify_nonce(sanitize_key($_REQUEST['nonce']), $this->dismissAction)) {
+		// Records the current user's own dismissal only (user meta), so any
+		// logged-in role may do it.
+		if (current_user_can('read') && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['nonce'] ?? '')), $this->dismissAction)) {
 			$this->load();
 			$this->dismissed = true;
 			wp_send_json_success();
@@ -215,6 +250,26 @@ class Notices
 		}
 
 		$this->notices[$noticeKey] = $notice;
+	}
+
+	/**
+	 * replaces all notices with the given list (replaceNotices)
+	 *
+	 * Unlike add(), this is the CONDITION-notice lifecycle: a stateless caller
+	 * recomputes the notice list on every request and replaces it wholesale,
+	 * so a resolved condition simply stops supplying content and the notice
+	 * disappears on the next display() without any explicit removal. Loads
+	 * first, so a same-request replace is never clobbered by the transient
+	 * state.
+	 *
+	 * @param array<int, string> $notices The notices to display, in order.
+	 * @return void
+	 */
+	public function replaceNotices(array $notices): void
+	{
+		$this->load();
+
+		$this->notices = $notices;
 	}
 
 	/**
@@ -267,9 +322,14 @@ class Notices
 		delete_transient($cacheKey);
 
 		if (false === empty($this->notices) || $this->displayWithoutNotices) {
-			set_transient($cacheKey, get_object_vars($this));
+			// The transient is shared by every user; dismissal is per user and
+			// lives only in user meta. Storing it here let any logged-in role
+			// (the dismiss nonce is printed wherever the notice shows) hide a
+			// notice from every administrator.
+			$sharedProperties = get_object_vars($this);
+			unset($sharedProperties['dismissed']);
+			set_transient($cacheKey, $sharedProperties);
 
-			// extra effort to save dismissed to work around cache
 			if ($this->dismissed) {
 				update_user_meta(get_current_user_id(), $cacheKey . '_dismissed', true);
 			}
@@ -303,6 +363,9 @@ class Notices
 		$cacheKey = $this->getCacheKey();
 		$properties = get_transient($cacheKey, null);
 		if (is_array($properties)) {
+			// Transients written before dismissal became per-user still carry
+			// a shared flag; ignore it.
+			unset($properties['dismissed']);
 			$this->setProperties($properties);
 		}
 
@@ -363,11 +426,13 @@ class Notices
 		$nonce = wp_create_nonce($this->dismissAction);
 
 		if ($this->permanent && $this->dismissible) {
-			echo '<button class="notice-dismiss" onclick="jQuery.post(ajaxurl, {action: \'' . esc_attr($this->dismissAction) . '\', nonce: \'' . esc_attr($nonce) . '\'}).done(function() { jQuery(\'#' . esc_attr($noticeBoxId) . '\').slideUp(); });">'; // phpcs:ignore
+			echo '<button class="notice-dismiss" data-dismiss-action="' . esc_attr($this->dismissAction) . '" data-nonce="' . esc_attr($nonce) . '">';
 			echo '<span class="screen-reader-text">';
-			echo _e('Dismiss', $this->id);
+			esc_html_e('Dismiss', $this->id);
 			echo '</span>';
 			echo '</button>';
+
+			$this->addDismissScript();
 		}
 
 		if (false === empty($this->title)) {
@@ -383,5 +448,33 @@ class Notices
 		}
 
 		echo '</div>';
+	}
+
+	/**
+	 * Adds the script that makes the dismiss button work
+	 *
+	 * On a normal page load it is queued for the footer. Notices rendered into
+	 * an admin-ajax response never reach a footer, so there the script is
+	 * printed right away, inside the fragment; jQuery runs it on insertion.
+	 * It depends on nothing there, because the requesting page already has
+	 * jQuery and printing a dependency would load it a second time.
+	 *
+	 * @return void
+	 */
+	private function addDismissScript(): void
+	{
+		if (wp_script_is(self::DISMISS_SCRIPT_HANDLE, 'enqueued')) {
+			return;
+		}
+
+		$isAjaxFragment = wp_doing_ajax();
+
+		wp_register_script(self::DISMISS_SCRIPT_HANDLE, false, $isAjaxFragment ? [] : ['jquery'], self::VERSION, true);
+		wp_enqueue_script(self::DISMISS_SCRIPT_HANDLE);
+		wp_add_inline_script(self::DISMISS_SCRIPT_HANDLE, self::DISMISS_SCRIPT);
+
+		if ($isAjaxFragment) {
+			wp_print_scripts(self::DISMISS_SCRIPT_HANDLE);
+		}
 	}
 }

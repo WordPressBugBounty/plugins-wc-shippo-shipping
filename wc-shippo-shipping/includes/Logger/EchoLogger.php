@@ -30,6 +30,10 @@ class EchoLogger extends AbstractLogger
 	 */
 	public function log(string $level, string $file, int $line, string $message, ...$args): void
 	{
-		echo sprintf("[%s:%s] %s\n", basename($file), $line, sprintf($message, ...$args));
+		$output = sprintf("[%s:%s] %s\n", basename($file), $line, sprintf($message, ...$args));
+
+		// Escaped, not raw: the log line renders in a browser view of the
+		// stream, and an injected message must not become markup there.
+		echo esc_html($output);
 	}
 }

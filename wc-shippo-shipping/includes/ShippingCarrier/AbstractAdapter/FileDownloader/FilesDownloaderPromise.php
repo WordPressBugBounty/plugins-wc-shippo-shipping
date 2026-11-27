@@ -23,7 +23,7 @@ class FilesDownloaderPromise
 	/**
 	 * @var FilesDownloaderInterface
 	 */
-	protected $filesDownloader;
+	protected FilesDownloaderInterface $filesDownloader;
 
 	/**
 	 * constructor

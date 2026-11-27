@@ -4,7 +4,7 @@
  * Plugin Name: Multi-Carrier Shippo Shipping Rates & Address Validation for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/wc-shippo-shipping/
  * Description: Adds Shippo shippping methods to Woocommerce.
- * Version: 1.5.20
+ * Version: 1.5.21
  * Tested up to: 6.8
  * Requires PHP: 7.4
  * Author: OneTeamSoftware
@@ -25,7 +25,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined('ABSPATH') || exit;
 
-// Shipping framework: 1.0.71
+// Shipping framework: 1.0.78
 // The exact release of the shared framework this plugin bundles. Another carrier
 // plugin reads this line to tell whether the copy WordPress actually loaded is the
 // same one (#600). bin/boundary-conformance.sh keeps it equal to the composer pin.
@@ -80,7 +80,7 @@ add_action('init', static function (): void {
 			'https://wordpress.org/plugins/wc-shippo-shipping/',
 			__('Do you like our plugin and can recommend to others?', 'wc-shippo-shipping')
 		),
-		'1.5.20',
+		'1.5.21',
 		static function (): void {
 			// phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace, Squiz.Classes.ValidClassName.NotCamelCaps -- Plugin::getShippingMethods() resolves this class as 'ShippingMethod_' . str_replace('-', '_', $id); renaming it stops the method registering.
 			class ShippingMethod_wc_shippo_shipping extends ShippingMethod

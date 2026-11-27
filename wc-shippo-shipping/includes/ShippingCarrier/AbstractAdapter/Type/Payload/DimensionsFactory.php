@@ -23,7 +23,7 @@ class DimensionsFactory
 	/**
 	 * @var DimensionsArrayBuilder
 	 */
-	private $dimensionsArrayBuilder;
+	private DimensionsArrayBuilder $dimensionsArrayBuilder;
 
 	/**
 	 * constructor
@@ -39,7 +39,7 @@ class DimensionsFactory
 	 * returns dimensions object
 	 *
 	 * @param DictionaryInterface $dictionary
-	 * @return Item
+	 * @return Dimensions
 	 */
 	public function create(DictionaryInterface $dictionary): Dimensions
 	{

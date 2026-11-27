@@ -21,7 +21,7 @@ class KeyGenerator implements KeyGeneratorInterface
 	/**
 	 * @var string
 	 */
-	protected $suffix;
+	protected string $suffix;
 
 	/**
 	 * constructor

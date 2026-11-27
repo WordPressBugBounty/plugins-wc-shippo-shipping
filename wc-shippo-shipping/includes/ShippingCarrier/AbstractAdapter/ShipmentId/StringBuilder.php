@@ -21,7 +21,7 @@ class StringBuilder
 	/**
 	 * @var Parts $parts
 	 */
-	protected $parts;
+	protected Parts $parts;
 
 	/**
 	 * constructor

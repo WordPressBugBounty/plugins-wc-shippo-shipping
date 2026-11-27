@@ -21,7 +21,7 @@ class StringParser
 	/**
 	 * @var Parts $parts
 	 */
-	protected $parts;
+	protected Parts $parts;
 
 	/**
 	 * constructor

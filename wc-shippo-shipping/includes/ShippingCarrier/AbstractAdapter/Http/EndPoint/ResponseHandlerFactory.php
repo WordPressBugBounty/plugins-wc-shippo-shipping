@@ -27,17 +27,17 @@ class ResponseHandlerFactory implements ResponseHandlerFactoryInterface
 	/**
 	 * @var LoggerInterface
 	 */
-	private $logger;
+	private LoggerInterface $logger;
 
 	/**
 	 * @var MessagesHandlerInterface
 	 */
-	private $messagesHandler;
+	private MessagesHandlerInterface $messagesHandler;
 
 	/**
 	 * @var ClassNameFinder
 	 */
-	private $classNameFinder;
+	private ClassNameFinder $classNameFinder;
 
 	/**
 	 * constructor

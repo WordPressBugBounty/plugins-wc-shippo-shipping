@@ -27,32 +27,32 @@ abstract class AbstractEndPoint implements EndPointInterface
 	/**
 	 * @var CacheInterface
 	 */
-	protected $cache;
+	protected CacheInterface $cache;
 
 	/**
 	 * @var Payload
 	 */
-	protected $payload;
+	protected Payload $payload;
 
 	/**
 	 * @var KeyGeneratorInterface
 	 */
-	protected $keyGenerator;
+	protected KeyGeneratorInterface $keyGenerator;
 
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var string
 	 */
-	protected $textDomain;
+	protected string $textDomain;
 
 	/**
 	 * @var TypesInterface
 	 */
-	protected $types;
+	protected TypesInterface $types;
 
 	/**
 	 * constructor

@@ -65,67 +65,67 @@ class GenericAdapter implements AdapterInterface
 	/**
 	 * @var string
 	 */
-	protected $adapterName;
+	protected string $adapterName;
 
 	/**
 	 * @var string
 	 */
-	protected $textDomain;
+	protected string $textDomain;
 
 	/**
 	 * @var string
 	 */
-	protected $name;
+	protected string $name;
 
 	/**
 	 * @var ClientInterface
 	 */
-	protected $client;
+	protected ClientInterface $client;
 
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var KeyGeneratorInterface
 	 */
-	protected $keyGenerator;
+	protected KeyGeneratorInterface $keyGenerator;
 
 	/**
 	 * @var CacheInterface
 	 */
-	protected $cache;
+	protected CacheInterface $cache;
 
 	/**
 	 * @var TypesInterface
 	 */
-	protected $types;
+	protected TypesInterface $types;
 
 	/**
 	 * @var FeaturesInterface
 	 */
-	protected $features;
+	protected FeaturesInterface $features;
 
 	/**
 	 * @var FormInterface
 	 */
-	protected $form;
+	protected FormInterface $form;
 
 	/**
 	 * @var ClassNameFinder
 	 */
-	protected $classNameFinder;
+	protected ClassNameFinder $classNameFinder;
 
 	/**
 	 * @var PayloadFactory
 	 */
-	protected $payloadFactory;
+	protected PayloadFactory $payloadFactory;
 
 	/**
 	 * @var ExecutorFactory
 	 */
-	protected $executorFactory;
+	protected ExecutorFactory $executorFactory;
 
 	/**
 	 * constructor
@@ -666,7 +666,10 @@ class GenericAdapter implements AdapterInterface
 		$cacheKey = $this->keyGenerator->getKey(
 			array_merge(
 				$this->form->getFieldValues($data),
-				['init_types_cache_key' => 'types']
+				[
+					'init_types_cache_key' => 'types',
+					'sandbox' => !empty($data['sandbox']),
+				]
 			)
 		);
 
@@ -949,7 +952,8 @@ class GenericAdapter implements AdapterInterface
 			$requestExecutor,
 			$endPointFactory,
 			$this->payloadFactory,
-			$this->classNameFinder
+			$this->classNameFinder,
+			$this->cache
 		);
 	}
 }

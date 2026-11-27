@@ -23,7 +23,7 @@ class MessagesHandlerFactory
 	/**
 	 * @var ClassNameFinder
 	 */
-	private $classNameFinder;
+	private ClassNameFinder $classNameFinder;
 
 	/**
 	 * constructor

@@ -23,12 +23,12 @@ class Parts implements Iterator
 	/**
 	 * @var integer
 	 */
-	protected $index;
+	protected int $index;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $parts;
+	protected array $parts;
 
 	/**
 	 * constructor

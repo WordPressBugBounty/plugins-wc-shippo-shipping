@@ -32,62 +32,62 @@ class Payload
 	/**
 	 * @var DictionaryInterface
 	 */
-	protected $dictionary;
+	protected DictionaryInterface $dictionary;
 
 	/**
 	 * @var TypesInterface
 	 */
-	protected $types;
+	protected TypesInterface $types;
 
 	/**
 	 * @var ParcelsFactory
 	 */
-	protected $parcelsFactory;
+	protected ParcelsFactory $parcelsFactory;
 
 	/**
 	 * @var AddressFactory
 	 */
-	protected $addressFactory;
+	protected AddressFactory $addressFactory;
 
 	/**
 	 * @var ItemFactory
 	 */
-	protected $itemFactory;
+	protected ItemFactory $itemFactory;
 
 	/**
 	 * @var DimensionsFactory
 	 */
-	protected $dimensionsFactory;
+	protected DimensionsFactory $dimensionsFactory;
 
 	/**
 	 * @var WeightFactory
 	 */
-	protected $weightFactory;
+	protected WeightFactory $weightFactory;
 
 	/**
 	 * @var array<Parcel>
 	 */
-	protected $parcels;
+	protected ?array $parcels = null;
 
 	/**
-	 * @var array<string,Item>
+	 * @var array<string,array<\OneTeamSoftware\ShippingCarrier\AbstractAdapter\Type\Payload\Item>>
 	 */
-	protected $itemsPerKey;
+	protected array $itemsPerKey;
 
 	/**
 	 * @var array<string,Dimensions>
 	 */
-	protected $dimensionsPerKey;
+	protected array $dimensionsPerKey;
 
 	/**
 	 * @var array<string,Weight>
 	 */
-	protected $weightPerKey;
+	protected array $weightPerKey;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $addressesPerKey;
+	protected array $addressesPerKey;
 
 	/**
 	 * constructor
@@ -290,7 +290,7 @@ class Payload
 	 * returns requested items
 	 *
 	 * @param string $key
-	 * @return array<Item>
+	 * @return array<\OneTeamSoftware\ShippingCarrier\AbstractAdapter\Type\Payload\Item>
 	 */
 	public function getItems(string $key): array
 	{
@@ -841,7 +841,7 @@ class Payload
 	/**
 	 * returns COD amount
 	 *
-	 * @return string
+	 * @return float
 	 */
 	public function getCodAmount(): float
 	{

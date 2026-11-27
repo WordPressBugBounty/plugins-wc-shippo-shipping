@@ -25,7 +25,7 @@ class ShipmentFilesDownloader implements FilesDownloaderInterface
 	/**
 	 * @var FileDownloaderInterface
 	 */
-	protected $fileDownloader;
+	protected FileDownloaderInterface $fileDownloader;
 
 	/**
 	 * constructor

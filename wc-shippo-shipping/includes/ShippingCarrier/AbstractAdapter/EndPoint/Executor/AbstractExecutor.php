@@ -28,37 +28,37 @@ abstract class AbstractExecutor implements ExecutorInterface
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var RequestExecutorInterface
 	 */
-	protected $requestExecutor;
+	protected RequestExecutorInterface $requestExecutor;
 
 	/**
 	 * @var EndPointFactoryInterface
 	 */
-	protected $endPointFactory;
+	protected EndPointFactoryInterface $endPointFactory;
 
 	/**
 	 * @var PayloadFactoryInterface
 	 */
-	protected $payloadFactory;
+	protected PayloadFactoryInterface $payloadFactory;
 
 	/**
 	 * @var FeaturesInterface
 	 */
-	protected $features;
+	protected FeaturesInterface $features;
 
 	/**
 	 * @var TypesInterface
 	 */
-	protected $types;
+	protected TypesInterface $types;
 
 	/**
 	 * @var string
 	 */
-	protected $endPointName;
+	protected string $endPointName;
 
 	/**
 	 * constructor

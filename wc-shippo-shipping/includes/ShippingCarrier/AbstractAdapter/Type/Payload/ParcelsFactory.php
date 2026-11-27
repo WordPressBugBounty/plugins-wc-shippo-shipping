@@ -23,7 +23,7 @@ class ParcelsFactory
 	/**
 	 * @var ParcelFactory
 	 */
-	private $parcelFactory;
+	private ParcelFactory $parcelFactory;
 
 	/**
 	 * constructor

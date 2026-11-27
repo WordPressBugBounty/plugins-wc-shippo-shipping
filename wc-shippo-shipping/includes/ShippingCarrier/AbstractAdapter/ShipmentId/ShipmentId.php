@@ -21,12 +21,12 @@ class ShipmentId
 	/**
 	 * @var StringBuilder
 	 */
-	protected $stringBuilder;
+	protected StringBuilder $stringBuilder;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $values;
+	protected array $values;
 
 	/**
 	 * constructor

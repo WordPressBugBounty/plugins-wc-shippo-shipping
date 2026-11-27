@@ -24,22 +24,22 @@ class ParcelFactory
 	/**
 	 * @var TypesInterface
 	 */
-	private $types;
+	private TypesInterface $types;
 
 	/**
 	 * @var DimensionsFactory
 	 */
-	private $dimensionsFactory;
+	private DimensionsFactory $dimensionsFactory;
 
 	/**
 	 * @var WeightFactory
 	 */
-	private $weightFactory;
+	private WeightFactory $weightFactory;
 
 	/**
 	 * @var ItemFactory
 	 */
-	private $ItemFactory;
+	private ItemFactory $ItemFactory;
 
 	/**
 	 * constructor
@@ -103,7 +103,7 @@ class ParcelFactory
 		$items = $dictionary->getArray('items');
 		foreach ($items as $item) {
 			if ($this->isValidItemArray($item)) {
-				$newItems[] = $this->ItemFactory->create($dictionary->withArray($item), $dictionary);
+				$newItems[] = $this->ItemFactory->create($dictionary->withArray($item));
 			}
 		}
 
@@ -118,10 +118,6 @@ class ParcelFactory
 	 */
 	private function isValidItemArray(array $item): bool
 	{
-		if (false === is_array($item)) {
-			return false;
-		}
-
 		if (empty($item['name'])) {
 			return false;
 		}

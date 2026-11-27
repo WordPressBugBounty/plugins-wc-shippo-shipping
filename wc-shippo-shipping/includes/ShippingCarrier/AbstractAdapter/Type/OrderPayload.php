@@ -25,7 +25,7 @@ class OrderPayload
 	/**
 	 * @var Payload
 	 */
-	protected $payload;
+	protected Payload $payload;
 
 	/**
 	 * constructor

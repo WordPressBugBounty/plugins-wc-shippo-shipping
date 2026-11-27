@@ -257,4 +257,14 @@ class Features extends \OneTeamSoftware\ShippingCarrier\AbstractAdapter\Type\Fea
 	{
 		return true;
 	}
+
+	/**
+	 * returns true when return address feature is supported
+	 *
+	 * @return bool
+	 */
+	public function hasReturnAddressFeature(): bool
+	{
+		return true;
+	}
 }

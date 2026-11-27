@@ -25,7 +25,7 @@ class ManifestFilesDownloader implements FilesDownloaderInterface
 	/**
 	 * @var FileDownloaderInterface
 	 */
-	protected $fileDownloader;
+	protected FileDownloaderInterface $fileDownloader;
 
 	/**
 	 * constructor

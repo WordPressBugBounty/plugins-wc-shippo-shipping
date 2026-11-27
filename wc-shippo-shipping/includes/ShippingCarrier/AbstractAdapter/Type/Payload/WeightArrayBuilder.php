@@ -25,12 +25,12 @@ class WeightArrayBuilder
 	/**
 	 * @var CollectionInterface
 	 */
-	private $weightUnits;
+	private CollectionInterface $weightUnits;
 
 	/**
 	 * @var WeightConverter
 	 */
-	private $weightConverter;
+	private WeightConverter $weightConverter;
 
 	/**
 	 * constructor

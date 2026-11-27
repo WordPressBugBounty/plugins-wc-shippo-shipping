@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace OneTeamSoftware\WC\Shipping;
 
 /**
- * Warns when two carrier plugins on one site ship different copies of the
- * shared shipping framework.
+ * Recommends updates when two carrier plugins on one site ship different MAJOR
+ * releases of the shared shipping framework.
  *
  * Every carrier plugin embeds php-wc-shipping / php-wc-shipping-pro, and they
  * all declare the same class names. PHP loads a class once, so whichever copy
@@ -23,10 +23,9 @@ namespace OneTeamSoftware\WC\Shipping;
  *
  * A class cannot be swapped after it is defined, so this cannot be repaired at
  * runtime. It can be made visible: this inspects EVERY active plugin, finds the
- * ones that carry the framework, and compares the files they have in common.
- * Free and PRO copies legitimately contain different sets of files, so only the
- * shared paths are compared - a difference in any of them means a real version
- * mix.
+ * ones that carry the framework, and compares the release each one declares.
+ * Copies of the same major work together, so only a different major is worth a
+ * merchant's attention (PHP-709).
  *
  * Flight rules:
  * - observational only, never changes behaviour, never throws;
@@ -98,63 +97,49 @@ final class FrameworkVersionGuard
 			return;
 		}
 
-		$report = self::mismatch();
+		$labels = self::mismatch();
 
-		if (empty($report)) {
+		if (empty($labels)) {
 			return;
 		}
 
 		printf(
-			'<div class="notice notice-warning"><p><strong>%s</strong></p><p>%s</p><p>%s</p></div>',
-			esc_html__('Shipping plugins are out of step with each other.', 'one-team-software'),
-			esc_html(implode(', ', $report['labels'])),
-			esc_html__(
-				'They ship different releases of the shared shipping framework, and WordPress can only load one of '
-				. 'them. Whichever copy loads first is used by every plugin, so a fix or a new feature in the other '
-				. 'plugin can silently do nothing. Update all of these plugins so they ship the same release.',
-				'one-team-software'
-			)
+			'<div class="notice notice-info"><p><strong>%s</strong></p><p>%s</p></div>',
+			esc_html__('Keep your shipping plugins up to date', 'one-team-software'),
+			esc_html(sprintf(
+				/* translators: %s: comma-separated plugin names with their versions. */
+				__(
+					'These plugins work best together when they are all up to date: %s. '
+					. 'Please install any available updates from the Plugins page.',
+					'one-team-software'
+				),
+				implode(', ', $labels)
+			))
 		);
 	}
 
 	/**
-	 * Finds the active plugins that carry the framework and compares the release
-	 * each one declares.
+	 * Finds the active plugins that declare a framework release and compares the
+	 * majors. A plugin that declares none is left out.
 	 *
-	 * @return array<string, mixed> Empty when they agree, otherwise the differing
-	 *                              plugins and the versions seen.
+	 * @return array<int, string> Empty when the majors agree, otherwise the name
+	 *                            and version of each plugin compared.
 	 */
 	private static function mismatch(): array
 	{
-		$copies = self::activeFrameworks();
-
-		if (count($copies) < 2) {
-			return [];
-		}
-
-		$versions = [];
-
-		foreach ($copies as $copy) {
-			$versions[$copy['framework']] = true;
-		}
-
-		if (count($versions) < 2) {
-			return [];
-		}
-
-		$plugins = [];
+		$majors = [];
 		$labels = [];
 
-		foreach ($copies as $copy) {
-			$plugins[] = $copy;
-			$labels[] = $copy['name'] . ' ' . $copy['version'] . ' (framework ' . $copy['framework'] . ')';
+		foreach (self::activeFrameworks() as $copy) {
+			if ($copy['framework'] === 'undeclared') {
+				continue;
+			}
+
+			$majors[(int) $copy['framework']] = true;
+			$labels[] = $copy['name'] . ' ' . $copy['version'];
 		}
 
-		return [
-			'plugins' => $plugins,
-			'labels' => $labels,
-			'versions' => array_keys($versions),
-		];
+		return count($majors) > 1 ? $labels : [];
 	}
 
 	/**
@@ -197,8 +182,8 @@ final class FrameworkVersionGuard
 	/**
 	 * Reads the framework release a plugin declares in its main file.
 	 *
-	 * Older builds predate the constant. That is itself worth reporting: they
-	 * cannot state what they ship, so they get their own marker.
+	 * Older builds predate the declaration. They cannot state what they ship, so
+	 * they get their own marker and take no part in the comparison.
 	 *
 	 * @param string $file Absolute path to the plugin's main file.
 	 * @return string

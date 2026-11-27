@@ -27,22 +27,22 @@ class RequestExecutor implements RequestExecutorInterface
 	/**
 	 * @var ClientInterface
 	 */
-	protected $client;
+	protected ClientInterface $client;
 
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var RequestFactoryInterface
 	 */
-	protected $requestFactory;
+	protected RequestFactoryInterface $requestFactory;
 
 	/**
 	 * @var ResponseHandlerFactoryInterface
 	 */
-	protected $responseHandlerFactory;
+	protected ResponseHandlerFactoryInterface $responseHandlerFactory;
 
 	/**
 	 * constructor

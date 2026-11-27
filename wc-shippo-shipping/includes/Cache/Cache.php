@@ -21,17 +21,17 @@ class Cache implements CacheInterface
 	/**
 	 * @var Storage\StorageInterface
 	 */
-	private $storage;
+	private Storage\StorageInterface $storage;
 
 	/**
 	 * @var bool
 	 */
-	private $useCache;
+	private bool $useCache;
 
 	/**
 	 * @var int
 	 */
-	private $defaultExpiresAfter;
+	private int $defaultExpiresAfter;
 
 	/**
 	 * constructor
@@ -83,7 +83,7 @@ class Cache implements CacheInterface
 	 * returns true when cache has a value for a given key
 	 *
 	 * @param string $key
-	 * @return true
+	 * @return bool
 	 */
 	public function has(string $key): bool
 	{

@@ -18,10 +18,7 @@ namespace OneTeamSoftware\Cache\Storage;
 
 class TmpFile implements StorageInterface
 {
-	/**
-	 * @var string
-	 */
-	private $basePath;
+	private string $basePath;
 
 	/**
 	 * constructor

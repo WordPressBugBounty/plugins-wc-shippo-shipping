@@ -25,49 +25,49 @@ use OneTeamSoftware\ShippingCarrier\AbstractAdapter\Type\Payload\WeightFactory;
 class PayloadFactory implements PayloadFactoryInterface
 {
 	/**
-	 * @var Types
+	 * @var TypesInterface
 	 */
-	protected $types;
+	protected TypesInterface $types;
 
 	/**
 	 * @var DictionaryFactory
 	 */
-	protected $dictionaryFactory;
+	protected DictionaryFactory $dictionaryFactory;
 
 	/**
 	 * @var ParcelsFactory
 	 */
-	protected $parcelsFactory;
+	protected ParcelsFactory $parcelsFactory;
 
 	/**
 	 * @var AddressFactory
 	 */
-	protected $addressFactory;
+	protected AddressFactory $addressFactory;
 
 	/**
 	 * @var ItemFactory
 	 */
-	protected $itemFactory;
+	protected ItemFactory $itemFactory;
 
 	/**
 	 * @var DimensionsFactory
 	 */
-	protected $dimensionsFactory;
+	protected DimensionsFactory $dimensionsFactory;
 
 	/**
 	 * @var WeightFactory
 	 */
-	protected $weightFactory;
+	protected WeightFactory $weightFactory;
 
 	/**
 	 * @var string
 	 */
-	protected $hash;
+	protected string $hash;
 
 	/**
 	 * @var Payload
 	 */
-	protected $instance;
+	protected Payload $instance;
 
 	/**
 	 * constructor

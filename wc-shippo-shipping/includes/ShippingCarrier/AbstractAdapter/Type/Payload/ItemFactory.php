@@ -23,12 +23,12 @@ class ItemFactory
 	/**
 	 * @var DimensionsFactory
 	 */
-	private $dimensionsFactory;
+	private DimensionsFactory $dimensionsFactory;
 
 	/**
 	 * @var WeightFactory
 	 */
-	private $weightFactory;
+	private WeightFactory $weightFactory;
 
 	/**
 	 * constructor

@@ -28,6 +28,14 @@ use OneTeamSoftware\ShippingCarrier\Shippo\Type\ShipmentPayload;
 
 class GetRates extends AbstractEndPoint
 {
+	private const FIELD_OBJECT_ID = 'object_id';
+	private const FIELD_SERVICE_LEVEL = 'servicelevel';
+	private const FIELD_ADDRESS_RETURN = 'address_return';
+	private const FIELD_TERMS = 'terms';
+	private const FIELD_TEMPLATE = 'template';
+	private const TERMS_ONE_RATE = 'ONERATE';
+	private const FEDEX_TEMPLATE_PREFIX = 'FedEx_';
+
 	/**
 	 * @var ShipmentPayload
 	 */
@@ -110,6 +118,8 @@ class GetRates extends AbstractEndPoint
 
 		$addressTo = $this->shipmentPayload->getAddressTo();
 		$data['address_to'] = $addressTo;
+
+		$data[self::FIELD_ADDRESS_RETURN] = $this->shipmentPayload->getAddressReturn();
 
 		$data['parcels'] = $this->shipmentPayload->getParcels();
 		$data['customs_declaration'] = $this->shipmentPayload->getCustomsDeclaration();
@@ -209,11 +219,15 @@ class GetRates extends AbstractEndPoint
 		$rates = [];
 
 		foreach ($inRates as $inRate) {
+			if ($this->isOneRateForAnotherPackaging($inRate)) {
+				continue;
+			}
+
 			$rate = $this->rateHandler->getRate($inRate);
 			if (false === empty($rate)) {
 				$service = $rate['service'];
-				// skip rate if it is already in the list and it is more expensive
-				if (isset($rates[$service]) && $rates[$service]['cost'] < $rate['cost']) {
+				// skip rate if it is already in the list and it is not cheaper
+				if (isset($rates[$service]) && $rates[$service]['cost'] <= $rate['cost']) {
 					$this->logger->debug(
 						__FILE__,
 						__LINE__,
@@ -237,6 +251,27 @@ class GetRates extends AbstractEndPoint
 		});
 
 		return $rates;
+	}
+
+	/**
+	 * returns true for a FedEx One Rate that is not for FedEx One Rate packaging, unless it is the rate already chosen.
+	 * Shippo returns One Rate under the token of the standard service, told apart only by the terms.
+	 *
+	 * @param array $inRate
+	 * @return bool
+	 */
+	private function isOneRateForAnotherPackaging(array $inRate): bool
+	{
+		if (
+			self::TERMS_ONE_RATE !== ($inRate[self::FIELD_SERVICE_LEVEL][self::FIELD_TERMS] ?? '') ||
+			$this->shipmentPayload->getShipmentId()->getRateId() === ($inRate[self::FIELD_OBJECT_ID] ?? '')
+		) {
+			return false;
+		}
+
+		$template = $this->shipmentPayload->getParcels()[0][self::FIELD_TEMPLATE] ?? '';
+
+		return 0 !== strpos($template, self::FEDEX_TEMPLATE_PREFIX);
 	}
 
 	/**

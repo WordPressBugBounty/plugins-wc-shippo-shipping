@@ -56,7 +56,7 @@ class ExecutorPerCarrier extends Executor
 
 		if (false === empty($data['carriers']) && is_array($data['carriers'])) {
 			$carriers = $data['carriers'];
-		} elseif (false === empty($this->types->getCarriers())) {
+		} else {
 			$carriers = array_keys($this->types->getCarriers()->toArray());
 		}
 

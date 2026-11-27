@@ -21,82 +21,82 @@ class Types implements TypesInterface
 	/**
 	 * @var string
 	 */
-	protected $textDomain;
+	protected string $textDomain;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $carriers;
+	protected CollectionInterface $carriers;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $contentTypes;
+	protected CollectionInterface $contentTypes;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $currencies;
+	protected CollectionInterface $currencies;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $services;
+	protected CollectionInterface $services;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $packageTypes;
+	protected CollectionInterface $packageTypes;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $orderStatuses;
+	protected CollectionInterface $orderStatuses;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $statuses;
+	protected CollectionInterface $statuses;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $stores;
+	protected CollectionInterface $stores;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $warehouses;
+	protected CollectionInterface $warehouses;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $completedStatuses;
+	protected CollectionInterface $completedStatuses;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $dimensionUnits;
+	protected CollectionInterface $dimensionUnits;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $weightUnits;
+	protected CollectionInterface $weightUnits;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $labelFormats;
+	protected CollectionInterface $labelFormats;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $signatureTypes;
+	protected CollectionInterface $signatureTypes;
 
 	/**
-	 * @var Collection
+	 * @var CollectionInterface
 	 */
-	protected $codMethods;
+	protected CollectionInterface $codMethods;
 
 	/**
 	 * constructor

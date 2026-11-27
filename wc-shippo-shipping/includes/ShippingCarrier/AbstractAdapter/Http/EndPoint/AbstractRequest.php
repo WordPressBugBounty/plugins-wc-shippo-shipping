@@ -21,14 +21,14 @@ use OneTeamSoftware\ShippingCarrier\AbstractAdapter\EndPoint\EndPointInterface;
 abstract class AbstractRequest implements RequestInterface
 {
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $extras;
+	protected array $extras;
 
 	/**
 	 * @var EndPointInterface
 	 */
-	protected $endPoint;
+	protected EndPointInterface $endPoint;
 
 	/**
 	 * constructor

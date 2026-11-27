@@ -24,7 +24,7 @@ class RequestFactory implements RequestFactoryInterface
 	/**
 	 * @var ClassNameFinder
 	 */
-	private $classNameFinder;
+	private ClassNameFinder $classNameFinder;
 
 	/**
 	 * constructor

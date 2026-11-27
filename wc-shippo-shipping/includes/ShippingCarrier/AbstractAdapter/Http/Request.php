@@ -21,22 +21,22 @@ class Request implements RequestInterface
 	/**
 	 * @var string
 	 */
-	protected $method;
+	protected string $method;
 
 	/**
 	 * @var string
 	 */
-	protected $uri;
+	protected string $uri;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $headers;
+	protected array $headers;
 
 	/**
 	 * @var string
 	 */
-	protected $body;
+	protected string $body;
 
 	/**
 	 * constructor

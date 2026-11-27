@@ -28,6 +28,10 @@ use OneTeamSoftware\ShippingCarrier\Shippo\Type\ShipmentPayload;
 
 class GetShipment extends AbstractEndPoint
 {
+	private const FIELD_ID = 'id';
+	private const FIELD_OBJECT_ID = 'object_id';
+	private const FIELD_RATES = 'rates';
+
 	/**
 	 * @var GetRates
 	 */
@@ -142,7 +146,7 @@ class GetShipment extends AbstractEndPoint
 	 */
 	private function addShipmentIdPartsTo(array &$shipment, array $response): void
 	{
-		$rate = $this->getSelectedRate($response['rates'] ?? []);
+		$rate = $this->getSelectedRate($response[self::FIELD_RATES] ?? [], $shipment[self::FIELD_RATES]);
 
 		$shipmentIdParts = $this->shipmentPayload->getShipmentId()->toArray();
 		$shipmentIdParts['shipment_id'] = $response['object_id'];
@@ -165,19 +169,21 @@ class GetShipment extends AbstractEndPoint
 	 * returns selected rate
 	 *
 	 * @param array $rates
+	 * @param array $shownRates
 	 * @return array
 	 */
-	private function getSelectedRate(array $rates): array
+	private function getSelectedRate(array $rates, array $shownRates): array
 	{
 		$rateId = $this->shipmentPayload->getShipmentId()->getRateId();
-		$service = $this->shipmentPayload->getService();
+		// several rates can share a service, so select the one that has been shown for it
+		$shownRateId = $shownRates[$this->shipmentPayload->getService()][self::FIELD_ID] ?? null;
 
 		foreach ($rates as $rate) {
 			if (($rate['object_id'] ?? '') === $rateId) {
 				return $rate;
 			}
 
-			if (($rate['servicelevel']['token'] ?? '') === $service) {
+			if (($rate[self::FIELD_OBJECT_ID] ?? '') === $shownRateId) {
 				return $rate;
 			}
 		}

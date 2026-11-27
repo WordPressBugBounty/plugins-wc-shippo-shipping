@@ -38,7 +38,7 @@ interface CacheInterface extends Storage\StorageInterface
 	 * returns true when cache has a value for a given key
 	 *
 	 * @param string $key
-	 * @return true
+	 * @return bool
 	 */
 	public function has(string $key): bool;
 }

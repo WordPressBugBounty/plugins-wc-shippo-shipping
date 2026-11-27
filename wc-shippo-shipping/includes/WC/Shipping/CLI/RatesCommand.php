@@ -1106,30 +1106,19 @@ class RatesCommand extends AbstractCommand
 	/**
 	 * Resolve the WC_Shipping singleton, initializing it if WC has not yet.
 	 *
-	 * In a WP-CLI context WC() is bootstrapped (the existing products mode
-	 * already relies on wc_create_order()), but the `shipping` property may
-	 * be lazy-initialized. This guards against a null or wrong-type value.
+	 * Same instance WC()->shipping() returns. WooCommerce exposes `shipping`
+	 * through __get without __isset, so it must not be probed or assigned as a
+	 * property (PHP-529).
 	 *
 	 * @return WC_Shipping|null
 	 */
 	private function ensureShippingInstance(): ?WC_Shipping
 	{
-		// WC() always returns the container; it is the `shipping` property that
-		// may not be initialised yet, which the check below covers.
-		$woocommerce = WC();
-
-		if (isset($woocommerce->shipping) && $woocommerce->shipping instanceof WC_Shipping) {
-			return $woocommerce->shipping;
-		}
-
 		if (!class_exists(WC_Shipping::class)) {
 			return null;
 		}
 
-		$shipping = new WC_Shipping();
-		$woocommerce->shipping = $shipping;
-
-		return $shipping;
+		return WC_Shipping::instance();
 	}
 
 	/**

@@ -28,32 +28,32 @@ class EndPointFactory implements EndPointFactoryInterface
 	/**
 	 * @var string
 	 */
-	private $textDomain;
+	private string $textDomain;
 
 	/**
 	 * @var LoggerInterface
 	 */
-	private $logger;
+	private LoggerInterface $logger;
 
 	/**
 	 * @var TypesInterface
 	 */
-	private $types;
+	private TypesInterface $types;
 
 	/**
 	 * @var KeyGeneratorInterface
 	 */
-	private $keyGenerator;
+	private KeyGeneratorInterface $keyGenerator;
 
 	/**
 	 * @var CacheInterface
 	 */
-	private $cache;
+	private CacheInterface $cache;
 
 	/**
 	 * @var ClassNameFinder
 	 */
-	private $classNameFinder;
+	private ClassNameFinder $classNameFinder;
 
 	/**
 	 * constructor

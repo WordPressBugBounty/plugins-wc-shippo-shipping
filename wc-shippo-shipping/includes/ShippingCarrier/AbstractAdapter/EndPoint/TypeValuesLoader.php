@@ -25,17 +25,17 @@ class TypeValuesLoader
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var ExecutorFactoryInterface
 	 */
-	protected $executorFactory;
+	protected ExecutorFactoryInterface $executorFactory;
 
 	/**
-	 * @var array
+	 * @var array<mixed>
 	 */
-	protected $messages;
+	protected array $messages;
 
 	/**
 	 * constructor
@@ -144,6 +144,11 @@ class TypeValuesLoader
 		}
 
 		foreach ($response as $key => $keyValues) {
+			if (!is_array($keyValues)) {
+				$this->logger->debug(__FILE__, __LINE__, 'Skip non-array response key %s: %s', (string)$key, print_r($keyValues, true));
+				continue;
+			}
+
 			if (empty($values[$key])) {
 				$values[$key] = [];
 			}

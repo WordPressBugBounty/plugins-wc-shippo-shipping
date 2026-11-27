@@ -49,6 +49,9 @@ class ItemAlterer
 	 */
 	public function alter(array $item, array $data): array
 	{
+		// WHY: product values must be in place before the plugin defaults fill what is still empty
+		$item = $this->addProductIdentifiers($item);
+
 		if (empty($item['origin_country'])) {
 			$item['origin_country'] = $data['defaultCountryOfOrigin'] ?? '';
 		}
@@ -93,8 +96,6 @@ class ItemAlterer
 			$item['manufacturer_country_code'] = $data['defaultManufacturerCountryCode'] ?? '';
 		}
 
-		$item = $this->addProductIdentifiers($item);
-
 		if (empty($item['dimension_unit']) && isset($data['dimension_unit'])) {
 			$item['dimension_unit'] = $data['dimension_unit'];
 		}
@@ -107,8 +108,8 @@ class ItemAlterer
 	}
 
 	/**
-	 * fills empty manufacturer internal and global ids from the product, using the variation's own
-	 * value first and its parent's value second (the SKU is already set when the product is packed)
+	 * fills empty manufacturer internal and global ids, tariff and origin country from the product, using
+	 * the variation's own value first and its parent's value second (the SKU is already set when the product is packed)
 	 *
 	 * @param array $item
 	 * @return array
@@ -122,6 +123,13 @@ class ItemAlterer
 			// WHY: get_global_unique_id() exists only since WooCommerce 9.2
 			'manufacturer_global_id' => static function ($product): string {
 				return method_exists($product, 'get_global_unique_id') ? (string)$product->get_global_unique_id() : '';
+			},
+			// WHY: the customs getters exist only since WooCommerce 11.3
+			'tariff' => static function ($product): string {
+				return method_exists($product, 'get_customs_commodity_code') ? (string)$product->get_customs_commodity_code() : '';
+			},
+			'origin_country' => static function ($product): string {
+				return method_exists($product, 'get_customs_country_of_origin') ? (string)$product->get_customs_country_of_origin() : '';
 			},
 		];
 
@@ -142,6 +150,33 @@ class ItemAlterer
 			}
 
 			$item[$key] = $item[$key] ?? '';
+		}
+
+		return $this->addCustomsDescription($item, $products);
+	}
+
+	/**
+	 * replaces the item name, which the carrier adapters send as the customs description, with the product's
+	 * customs description (variation first, parent second), unless the name was typed on the order form
+	 *
+	 * @param array $item
+	 * @param array $productAndParent the item's product (a variation or simple product), then its parent when it is a variation
+	 * @return array
+	 */
+	private function addCustomsDescription(array $item, array $productAndParent): array
+	{
+		// WHY: a name that differs from the product's own name was typed by the merchant, so it wins
+		if (empty($productAndParent) || (isset($item['name']) && $item['name'] !== $productAndParent[0]->get_name())) {
+			return $item;
+		}
+
+		foreach ($productAndParent as $product) {
+			// WHY: get_customs_description() exists only since WooCommerce 11.3
+			$customsDescription = method_exists($product, 'get_customs_description') ? (string)$product->get_customs_description() : '';
+			if ($customsDescription !== '') {
+				$item['name'] = $customsDescription;
+				break;
+			}
 		}
 
 		return $item;

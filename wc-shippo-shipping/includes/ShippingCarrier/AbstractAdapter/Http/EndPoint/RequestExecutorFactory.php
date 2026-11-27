@@ -25,27 +25,27 @@ class RequestExecutorFactory implements RequestExecutorFactoryInterface
 	/**
 	 * @var ClientInterface
 	 */
-	protected $client;
+	protected ClientInterface $client;
 
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var RequestFactoryInterface
 	 */
-	protected $requestFactory;
+	protected RequestFactoryInterface $requestFactory;
 
 	/**
 	 * @var ResponseHandlerFactoryInterface
 	 */
-	protected $responseHandlerFactory;
+	protected ResponseHandlerFactoryInterface $responseHandlerFactory;
 
 	/**
 	 * @var ClassNameFinder
 	 */
-	protected $classNameFinder;
+	protected ClassNameFinder $classNameFinder;
 
 	/**
 	 * returns an instance of an executor for a given endpoint

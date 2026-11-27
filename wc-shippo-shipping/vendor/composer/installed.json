@@ -196,23 +196,23 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.16.4",
-            "version_normalized": "7.16.4.0",
+            "version": "7.17.0",
+            "version_normalized": "7.17.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "9888e03ac453dbea608b68dbd1f5dd6f688d651c"
+                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/9888e03ac453dbea608b68dbd1f5dd6f688d651c",
-                "reference": "9888e03ac453dbea608b68dbd1f5dd6f688d651c",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.1",
-                "guzzlehttp/psr7": "^2.13.5",
+                "guzzlehttp/promises": "^2.6.2",
+                "guzzlehttp/psr7": "^2.13.6",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -235,7 +235,7 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
-            "time": "2026-11-20T18:11:43+00:00",
+            "time": "2026-11-22T16:49:11+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -307,7 +307,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.16.4"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
             },
             "funding": [
                 {
@@ -327,17 +327,17 @@
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.1",
-            "version_normalized": "2.6.1.0",
+            "version": "2.6.2",
+            "version_normalized": "2.6.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "a1b6aceb39165acd5c421239e6abfa1b83dbe224"
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/a1b6aceb39165acd5c421239e6abfa1b83dbe224",
-                "reference": "a1b6aceb39165acd5c421239e6abfa1b83dbe224",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
                 "shasum": ""
             },
             "require": {
@@ -348,7 +348,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34"
             },
-            "time": "2026-11-20T00:03:12+00:00",
+            "time": "2026-11-21T03:45:23+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -394,7 +394,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.1"
+                "source": "https://github.com/guzzle/promises/tree/2.6.2"
             },
             "funding": [
                 {
@@ -414,17 +414,17 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.5",
-            "version_normalized": "2.13.5.0",
+            "version": "2.13.6",
+            "version_normalized": "2.13.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "5aa00c5418afbe3f435910af0e98cb03d659c49d"
+                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/5aa00c5418afbe3f435910af0e98cb03d659c49d",
-                "reference": "5aa00c5418afbe3f435910af0e98cb03d659c49d",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
                 "shasum": ""
             },
             "require": {
@@ -448,7 +448,7 @@
             "suggest": {
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
-            "time": "2026-11-19T20:34:53+00:00",
+            "time": "2026-11-21T23:48:40+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -516,7 +516,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.5"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
             },
             "funding": [
                 {
@@ -536,12 +536,12 @@
         },
         {
             "name": "oneteamsoftware/php-arraymerger",
-            "version": "1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.1",
+            "version_normalized": "1.0.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-arraymerger/1.0.0/php-arraymerger.zip",
-                "shasum": "709a603d765fe071b1e244f41d5a05fa24f362e2"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-arraymerger/1.0.1/php-arraymerger.zip",
+                "shasum": "3e478a2c2ced401557a70d3a7568a2b4b1120d57"
             },
             "require-dev": {
                 "dmitryrechkin/php-phpunit-bootstrap": "^1.0",
@@ -625,15 +625,15 @@
         },
         {
             "name": "oneteamsoftware/php-cache",
-            "version": "1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.6",
+            "version_normalized": "1.0.6.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-cache/1.0.0/php-cache.zip",
-                "shasum": "a17cfa07bdf6ea9bf59f55e2066dbfd0ddc999cb"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-cache/1.0.6/php-cache.zip",
+                "shasum": "dcb831dc8b7bc076478e60bbf2e1f79220965b6d"
             },
             "require": {
-                "php": "^7.3 || ^8.0"
+                "php": "^7.4 || ^8.0"
             },
             "require-dev": {
                 "dmitryrechkin/php-phpunit-bootstrap": "^1.0",
@@ -671,15 +671,15 @@
         },
         {
             "name": "oneteamsoftware/php-classnamefinder",
-            "version": "1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.1",
+            "version_normalized": "1.0.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-classnamefinder/1.0.0/php-classnamefinder.zip",
-                "shasum": "51bbc8bcd2d1407136ea6a59ef3bb77cc497b514"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-classnamefinder/1.0.1/php-classnamefinder.zip",
+                "shasum": "523e2c33f142957e909e148e861176dbdc4dd6c2"
             },
             "require": {
-                "php": "^7.3 || ^8.0"
+                "php": "^7.4 || ^8.0"
             },
             "require-dev": {
                 "dmitryrechkin/php-phpunit-bootstrap": "^1.0",
@@ -759,15 +759,15 @@
         },
         {
             "name": "oneteamsoftware/php-logger",
-            "version": "1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.6",
+            "version_normalized": "1.0.6.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-logger/1.0.0/php-logger.zip",
-                "shasum": "15da97c9614a642cce01555779990ff8a621f2e3"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-logger/1.0.6/php-logger.zip",
+                "shasum": "0d346e172f54f4660ecca07d1f08ffcd742854d8"
             },
             "require": {
-                "php": "^7.3 || ^8.0"
+                "php": "^7.4 || ^8.0"
             },
             "require-dev": {
                 "dmitryrechkin/php-phpunit-bootstrap": "^1.0",
@@ -854,29 +854,29 @@
         },
         {
             "name": "oneteamsoftware/php-shippingcarrier-abstractadapter",
-            "version": "1.0.14",
-            "version_normalized": "1.0.14.0",
+            "version": "1.0.18",
+            "version_normalized": "1.0.18.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-shippingcarrier-abstractadapter/1.0.14/php-shippingcarrier-abstractadapter.zip",
-                "shasum": "589c62d7a14cf00b3c9a3df9d8dd6ccf714391c8"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-shippingcarrier-abstractadapter/1.0.18/php-shippingcarrier-abstractadapter.zip",
+                "shasum": "40290295ae44616c0ba272b714d0e736d8eba952"
             },
             "require": {
                 "dmitryrechkin/php-collections-dictionary": "^1.0",
                 "dmitryrechkin/php-converters-emptytonull": "^1.0",
                 "dmitryrechkin/php-namingconverter": "^1.0",
                 "guzzlehttp/guzzle": "^7.0",
-                "oneteamsoftware/php-arraymerger": "1.0.0",
-                "oneteamsoftware/php-cache": "1.0.0",
-                "oneteamsoftware/php-classnamefinder": "1.0.0",
-                "oneteamsoftware/php-logger": "1.0.0",
-                "oneteamsoftware/php-unitconverter": "^1.0",
-                "php": "^7.3 || ^8.0"
+                "oneteamsoftware/php-arraymerger": "^1.0.1",
+                "oneteamsoftware/php-cache": "^1.0.6",
+                "oneteamsoftware/php-classnamefinder": "^1.0.1",
+                "oneteamsoftware/php-logger": "^1.0.6",
+                "oneteamsoftware/php-unitconverter": "^1.0.5",
+                "php": "^7.4 || ^8.0"
             },
             "require-dev": {
                 "dmitryrechkin/php-phpunit-bootstrap": "^1.0",
                 "dmitryrechkin/php-standard": "^1.0",
-                "humbug/php-scoper": "0.17.5",
+                "humbug/php-scoper": "^0.18.18",
                 "oneteamsoftware/php-scoper-configs": "~1.0.0"
             },
             "type": "php-shippingcarrier-abstractadapter",
@@ -890,15 +890,26 @@
                 "psr-4": {
                     "OneTeamSoftware\\": "src/",
                     "OneTeamSoftware\\Tests\\": "tests/",
-                    "OneTeamSoftware\\Packages\\GuzzleHttp\\": "packages/guzzlehttp/guzzle/src",
-                    "OneTeamSoftware\\Packages\\GuzzleHttp\\Promise\\": "packages/guzzlehttp/promises/src",
-                    "OneTeamSoftware\\Packages\\GuzzleHttp\\Psr7\\": "packages/guzzlehttp/psr7/src",
+                    "OneTeamSoftware\\Packages\\GuzzleHttp\\": "packages/guzzle/src",
+                    "OneTeamSoftware\\Packages\\GuzzleHttp\\Promise\\": "packages/promises/src",
+                    "OneTeamSoftware\\Packages\\GuzzleHttp\\Psr7\\": "packages/psr7/src",
                     "Psr\\Http\\Client\\": "vendor/psr/http-client/src",
                     "Psr\\Http\\Message\\": [
                         "vendor/psr/http-message/src",
                         "vendor/psr/http-factory/src"
                     ]
                 }
+            },
+            "scripts": {
+                "build-scoper": [
+                    "if [ -f vendor/oneteamsoftware/php-scoper-configs/php-scoper.sh ]; then bash vendor/oneteamsoftware/php-scoper-configs/php-scoper.sh guzzlehttp; else echo 'Skipping scoper (dev dependencies not installed)'; fi"
+                ],
+                "post-install-cmd": [
+                    "@build-scoper"
+                ],
+                "post-update-cmd": [
+                    "@build-scoper"
+                ]
             },
             "license": [
                 "GPL-2.0-or-later"
@@ -915,15 +926,15 @@
         },
         {
             "name": "oneteamsoftware/php-shippingcarrier-shippo",
-            "version": "1.0.36",
-            "version_normalized": "1.0.36.0",
+            "version": "1.0.37",
+            "version_normalized": "1.0.37.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-shippingcarrier-shippo/1.0.36/php-shippingcarrier-shippo.zip",
-                "shasum": "d93e60d1b07d223bffe37f7f51196f7aef0357c2"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-shippingcarrier-shippo/1.0.37/php-shippingcarrier-shippo.zip",
+                "shasum": "826c611a60783f16d2661e5e598b3885ed1930de"
             },
             "require": {
-                "oneteamsoftware/php-shippingcarrier-abstractadapter": "1.0.14",
+                "oneteamsoftware/php-shippingcarrier-abstractadapter": "^1.0.14",
                 "php": ">=7.4"
             },
             "require-dev": {
@@ -1191,29 +1202,29 @@
         },
         {
             "name": "oneteamsoftware/php-wc-shipping",
-            "version": "1.0.71",
-            "version_normalized": "1.0.71.0",
+            "version": "1.0.78",
+            "version_normalized": "1.0.78.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-wc-shipping/1.0.71/php-wc-shipping.zip",
-                "shasum": "164c41c2ec707fd3ec7c368fe66b8f01bcd086a2"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-wc-shipping/1.0.78/php-wc-shipping.zip",
+                "shasum": "51a5a5e54c83f773091d88494712424ce757bc8e"
             },
             "require": {
-                "oneteamsoftware/php-lazyclassproxy": "~1.0.0",
-                "oneteamsoftware/php-parcel": "~1.0.0",
-                "oneteamsoftware/php-shippingcarrier-abstractadapter": "~1.0.0",
+                "oneteamsoftware/php-lazyclassproxy": "^1.0.0",
+                "oneteamsoftware/php-parcel": "^1.0.0",
+                "oneteamsoftware/php-shippingcarrier-abstractadapter": "^1.0.0",
                 "oneteamsoftware/php-unitconverter": "^1.0.0",
-                "oneteamsoftware/php-wc-admin-logexporter": "~1.0.0",
-                "oneteamsoftware/php-wc-logger": "~1.0.0",
-                "oneteamsoftware/php-wc-parcel": "~1.1.0",
-                "oneteamsoftware/php-wp-accordion-form-enhancer": "~1.0.0",
-                "oneteamsoftware/php-wp-admin-notices": "~1.0.0",
-                "oneteamsoftware/php-wp-admin-oneteamsoftware": "~1.1.0",
-                "oneteamsoftware/php-wp-asset-fallback": "~1.0.0",
-                "oneteamsoftware/php-wp-cache-storage": "~1.0.0",
-                "oneteamsoftware/php-wp-form-save-validator": "~1.0.0",
-                "oneteamsoftware/php-wp-form-section-validator": "~1.0.0",
-                "oneteamsoftware/php-wp-oneteamsoftware-autoloader": "~1.0.0",
+                "oneteamsoftware/php-wc-admin-logexporter": "^1.0.0",
+                "oneteamsoftware/php-wc-logger": "^1.0.0",
+                "oneteamsoftware/php-wc-parcel": "^1.1.0",
+                "oneteamsoftware/php-wp-accordion-form-enhancer": "^1.0.0",
+                "oneteamsoftware/php-wp-admin-notices": "^1.0.17",
+                "oneteamsoftware/php-wp-admin-oneteamsoftware": "^1.1.0",
+                "oneteamsoftware/php-wp-asset-fallback": "^1.0.0",
+                "oneteamsoftware/php-wp-cache-storage": "^1.0.0",
+                "oneteamsoftware/php-wp-form-save-validator": "^1.0.0",
+                "oneteamsoftware/php-wp-form-section-validator": "^1.0.0",
+                "oneteamsoftware/php-wp-oneteamsoftware-autoloader": "^1.0.0",
                 "php": "^7.4 || ^8.0"
             },
             "require-dev": {
@@ -1307,12 +1318,12 @@
         },
         {
             "name": "oneteamsoftware/php-wp-admin-notices",
-            "version": "1.0.17",
-            "version_normalized": "1.0.17.0",
+            "version": "1.1.1",
+            "version_normalized": "1.1.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-wp-admin-notices/1.0.17/php-wp-admin-notices.zip",
-                "shasum": "3e5b1df3bf9b71c1c9b054fc37ff0387a00d5f3f"
+                "url": "https://pve-200-gitlab.tailfff0bf.ts.net/api/v4/projects/5/packages/generic/php-wp-admin-notices/1.1.1/php-wp-admin-notices.zip",
+                "shasum": "bbbe14f224a00931dae270131cd6fe58f4e3d98c"
             },
             "require": {
                 "php": ">=7.3"

@@ -25,17 +25,17 @@ abstract class AbstractResponseHandler implements ResponseHandlerInterface
 	/**
 	 * @var LoggerInterface
 	 */
-	protected $logger;
+	protected LoggerInterface $logger;
 
 	/**
 	 * @var EndPointInterface
 	 */
-	protected $endPoint;
+	protected EndPointInterface $endPoint;
 
 	/**
 	 * @var MessagesHandlerInterface
 	 */
-	protected $messagesHandler;
+	protected MessagesHandlerInterface $messagesHandler;
 
 	/**
 	 * constructor

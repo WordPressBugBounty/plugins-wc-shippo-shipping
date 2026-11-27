@@ -4,7 +4,7 @@ Tags: woocommerce, shipping method, validate address, address validation, Shippo
 Requires at least: 5.6
 Tested up to: 6.9.2
 Requires PHP: 7.3
-Stable tag: 1.5.20
+Stable tag: 1.5.21
 Copyright: © 2025 FlexRC, 604-1097 View St, V8V 0G9, Canada. Voice 604 800-7879 
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -117,6 +117,11 @@ Please [Contact Us](https://1teamsoftware.com/contact-us "1TeamSoftware") and we
 6. Live shipping rates in the cart
 
 == Changelog ==
+= 1.5.21 =
+* Fixed: FedEx One Rate is no longer quoted in place of the regular FedEx rate for ordinary parcels
+* Fixed: the plugin-mismatch notice now appears only for a real version conflict
+* Improved: international rate quotes now use the HS code, country of origin and customs description set on each WooCommerce product or variation (WooCommerce 11.3+), instead of the store-wide defaults
+* Fixed: deprecation notice in the error log when quoting rates from WP-CLI on PHP 8.2+
 = 1.5.20 =
 * Fixed: early translation notice in the error log
 * Added: notice when carrier plugins bundle different shipping framework versions
